@@ -34,9 +34,9 @@
   --divider-strong: rgba(15, 23, 42, 0.18);
 
   /* Typography */
-  --font-display: 'Manrope', 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --font-mono: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  --font-display: 'Onest', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-sans: 'Onest', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'Onest', system-ui, -apple-system, sans-serif;
 
   --text: #0f131a;
   --text-secondary: #434d5c;
@@ -643,10 +643,10 @@ a {
 
 .hero-title {
   margin: 0 0 14px;
-  font-size: clamp(2.1rem, 4.4vw, 3.35rem);
-  font-weight: 800;
-  line-height: 1.04;
-  letter-spacing: -0.035em;
+  font-size: clamp(2.1rem, 4.3vw, 3.25rem);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
   background: var(--title-grad);
   -webkit-background-clip: text;
   background-clip: text;
@@ -768,10 +768,11 @@ a {
   grid-column: 1 / span 2;
   align-self: start;
   padding-top: 6px;
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.84rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
   color: var(--text-muted);
 }
 
@@ -786,9 +787,9 @@ a {
 
 .section-kicker {
   display: inline-block;
-  font-size: 0.74rem;
-  font-weight: 700;
-  letter-spacing: 0.07em;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
   text-transform: uppercase;
   color: var(--text-muted);
   margin-bottom: 8px;
@@ -796,10 +797,10 @@ a {
 
 .section-title {
   margin: 0;
-  font-size: clamp(1.75rem, 3.1vw, 2.55rem);
-  font-weight: 800;
-  letter-spacing: -0.035em;
-  line-height: 1.02;
+  font-size: clamp(1.7rem, 3vw, 2.45rem);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
   color: var(--text);
 }
 
@@ -900,9 +901,9 @@ a {
 .price-amount {
   font-family: var(--font-display);
   font-size: 2.15rem;
-  font-weight: 800;
+  font-weight: 700;
   line-height: 1;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.02em;
   color: var(--text);
 }
 
@@ -1714,9 +1715,10 @@ a {
   grid-column: 1 / span 2;
   align-self: start;
   padding-top: 6px;
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  font-weight: 600;
+  font-family: var(--font-sans);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.84rem;
+  font-weight: 500;
   color: var(--text-muted);
 }
 
@@ -1849,9 +1851,9 @@ a {
 .footer-giant-mark {
   font-family: var(--font-display);
   font-size: clamp(3.4rem, 13.5vw, 11rem);
-  font-weight: 800;
-  line-height: 0.86;
-  letter-spacing: -0.04em;
+  font-weight: 700;
+  line-height: 0.88;
+  letter-spacing: -0.03em;
   text-align: center;
   user-select: none;
   background: var(--wordmark-grad);

@@ -66,7 +66,7 @@ const translations = {
       { key: 'km', tier: 1, label: 'Per KM', price: 3, unit: 'PLN/km', desc: 'Standard per-kilometer rate (+10 PLN pickup fee)', fixedPrice: null, fixedKm: null, hours: null },
       { key: '1h', tier: 2, label: '1 Hour', price: 75, unit: 'PLN', desc: 'Up to 1 hour or ~20 km around Warsaw', fixedPrice: 75, fixedKm: 20, hours: 1 },
       { key: '4h', tier: 3, label: '4 Hours', price: 600, unit: 'PLN', desc: 'Up to 4 hours or ~250 km (+1.5 PLN extra km)', fixedPrice: 600, fixedKm: 250, hours: 4 },
-      { key: '8h', tier: 4, label: 'Full Day', price: 825, unit: 'PLN', desc: '8 hours, 300 km in Warsaw (+1.5 PLN extra km)', fixedPrice: 825, fixedKm: 300, hours: 8, featured: true },
+      { key: '8h', tier: 4, label: 'Full Day', price: 800, unit: 'PLN', desc: '8 hours, 300 km in Warsaw (+1.5 PLN extra km)', fixedPrice: 800, fixedKm: 300, hours: 8, featured: true },
       { key: 'long', tier: 5, label: 'Long Day', price: 1200, unit: 'PLN', desc: '8 hours, 500 km long distance (+1.5 PLN extra km)', fixedPrice: 1200, fixedKm: 500, hours: 8 }
     ],
     pricingVatNotice: 'All prices are NET. If you require an official receipt or VAT invoice (Faktura), +10% is added to the price.',
@@ -237,7 +237,7 @@ const translations = {
       { key: 'km', tier: 1, label: 'Za KM', price: 3, unit: 'PLN/km', desc: 'Standardowa stawka za kilometr (+10 PLN opłata startowa)', fixedPrice: null, fixedKm: null, hours: null },
       { key: '1h', tier: 2, label: '1 godzina', price: 75, unit: 'PLN', desc: 'Do 1 godziny lub ~20 km po Warszawie', fixedPrice: 75, fixedKm: 20, hours: 1 },
       { key: '4h', tier: 3, label: '4 godziny', price: 600, unit: 'PLN', desc: 'Do 4 godzin lub ~250 km (+1.5 PLN za dodatkowy km)', fixedPrice: 600, fixedKm: 250, hours: 4 },
-      { key: '8h', tier: 4, label: 'Cały dzień', price: 825, unit: 'PLN', desc: '8 godzin, 300 km w Warszawie (+1.5 PLN za dodatkowy km)', fixedPrice: 825, fixedKm: 300, hours: 8, featured: true },
+      { key: '8h', tier: 4, label: 'Cały dzień', price: 800, unit: 'PLN', desc: '8 godzin, 300 km w Warszawie (+1.5 PLN za dodatkowy km)', fixedPrice: 800, fixedKm: 300, hours: 8, featured: true },
       { key: 'long', tier: 5, label: 'Długa trasa', price: 1200, unit: 'PLN', desc: '8 godzin, 500 km trasa (+1.5 PLN za dodatkowy km)', fixedPrice: 1200, fixedKm: 500, hours: 8 }
     ],
     pricingVatNotice: 'Wszystkie ceny są cenami NETTO. W przypadku wystawienia paragonu lub faktury VAT doliczane jest +10%.',
@@ -408,7 +408,7 @@ const translations = {
       { key: 'km', tier: 1, label: 'За КМ', price: 3, unit: 'PLN/км', desc: 'Стандартный тариф за километр (+10 PLN посадка)', fixedPrice: null, fixedKm: null, hours: null },
       { key: '1h', tier: 2, label: '1 час', price: 75, unit: 'PLN', desc: 'До 1 часа или ~20 км по Варшаве', fixedPrice: 75, fixedKm: 20, hours: 1 },
       { key: '4h', tier: 3, label: '4 часа', price: 600, unit: 'PLN', desc: 'До 4 часов или ~250 км (+1.5 PLN за доп. км)', fixedPrice: 600, fixedKm: 250, hours: 4 },
-      { key: '8h', tier: 4, label: 'Целый день', price: 825, unit: 'PLN', desc: '8 часов, 300 км по Варшаве (+1.5 PLN за доп. км)', fixedPrice: 825, fixedKm: 300, hours: 8, featured: true },
+      { key: '8h', tier: 4, label: 'Целый день', price: 800, unit: 'PLN', desc: '8 часов, 300 км по Варшаве (+1.5 PLN за доп. км)', fixedPrice: 800, fixedKm: 300, hours: 8, featured: true },
       { key: 'long', tier: 5, label: 'Дальний выезд', price: 1200, unit: 'PLN', desc: '8 часов, 500 км дальняя дистанция (+1.5 PLN за доп. км)', fixedPrice: 1200, fixedKm: 500, hours: 8 }
     ],
     pricingVatNotice: 'Все цены указаны НЕТТО. При оформлении чека или счёта-фактуры VAT к стоимости добавляется +10%.',

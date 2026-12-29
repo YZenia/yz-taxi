@@ -1,8 +1,8 @@
-// Service Worker for YZ TAXI Warsaw PWA (v5.4)
-const CACHE_NAME = 'yz-taxi-v5.4';
+// Service Worker for YZ TAXI Warsaw PWA (v5.5)
+const CACHE_NAME = 'yz-taxi-v5.5';
 const STATIC_ASSETS = [
-  './styles.css?v=5.4',
-  './app.js?v=5.4',
+  './styles.css?v=5.5',
+  './app.js?v=5.5',
   './logo.svg',
   './hero-car-light.webp',
   './hero-car-dark.webp',
