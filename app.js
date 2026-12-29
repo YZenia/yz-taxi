@@ -18,8 +18,8 @@ const N8N_HISTORY_URL = 'https://jeff204-20204.mikrus.cloud/webhook/bookings/his
 const N8N_GET_LOCATION_URL = 'https://jeff204-20204.mikrus.cloud/webhook/driver/location';
 
 const PICKUP_FEE_PLN = 10.0;
-const DAY_RATE_PER_KM = 2.0;
-const NIGHT_RATE_PER_KM = 3.0; // +50% between 18:00 and 08:00
+const DAY_RATE_PER_KM = 3.0;
+const NIGHT_RATE_PER_KM = 4.5; // +50% between 18:00 and 08:00
 
 const BOOKING_HOURS = [
   '08:00', '09:00', '10:00', '11:00', '12:00',
@@ -41,11 +41,11 @@ const translations = {
     profileBtnText: 'Profile',
     driverStatusText: 'Driver online in Warsaw',
     heroTitle: 'Private taxi across Warsaw',
-    heroSubtitle: 'Pearl White Toyota Corolla Touring Sports Hybrid. Direct booking with the driver, net rates from 2 PLN per km, and quiet rides to Chopin and Modlin.',
+    heroSubtitle: 'Pearl White Toyota Corolla Touring Sports Hybrid. Direct booking with the driver, net rates from 3 PLN per km, and quiet rides to Chopin and Modlin.',
     heroCtaBook: 'Book a Ride',
     heroCtaTg: 'Telegram',
     heroQuickLabel: 'Quick transfer',
-    heroM1Val: 'From 2 PLN',
+    heroM1Val: 'From 3 PLN',
     heroM1Lbl: 'Per km net',
     heroM2Val: 'Hybrid Estate',
     heroM2Lbl: 'Large luggage',
@@ -63,11 +63,11 @@ const translations = {
     badgePopular: 'Best Value',
     badgeLong: 'Long Trip',
     priceSlides: [
-      { key: 'km', tier: 1, label: 'Per KM', price: 2, unit: 'PLN/km', desc: 'Standard per-kilometer rate (+10 PLN pickup fee)', fixedPrice: null, fixedKm: null, hours: null },
-      { key: '1h', tier: 2, label: '1 Hour', price: 50, unit: 'PLN', desc: 'Up to 1 hour or ~20 km around Warsaw', fixedPrice: 50, fixedKm: 20, hours: 1 },
-      { key: '4h', tier: 3, label: '4 Hours', price: 400, unit: 'PLN', desc: 'Up to 4 hours or ~250 km (+1 PLN extra km)', fixedPrice: 400, fixedKm: 250, hours: 4 },
-      { key: '8h', tier: 4, label: 'Full Day', price: 550, unit: 'PLN', desc: '8 hours, 300 km in Warsaw (+1 PLN extra km)', fixedPrice: 550, fixedKm: 300, hours: 8, featured: true },
-      { key: 'long', tier: 5, label: 'Long Day', price: 800, unit: 'PLN', desc: '8 hours, 500 km long distance (+1 PLN extra km)', fixedPrice: 800, fixedKm: 500, hours: 8 }
+      { key: 'km', tier: 1, label: 'Per KM', price: 3, unit: 'PLN/km', desc: 'Standard per-kilometer rate (+10 PLN pickup fee)', fixedPrice: null, fixedKm: null, hours: null },
+      { key: '1h', tier: 2, label: '1 Hour', price: 75, unit: 'PLN', desc: 'Up to 1 hour or ~20 km around Warsaw', fixedPrice: 75, fixedKm: 20, hours: 1 },
+      { key: '4h', tier: 3, label: '4 Hours', price: 600, unit: 'PLN', desc: 'Up to 4 hours or ~250 km (+1.5 PLN extra km)', fixedPrice: 600, fixedKm: 250, hours: 4 },
+      { key: '8h', tier: 4, label: 'Full Day', price: 825, unit: 'PLN', desc: '8 hours, 300 km in Warsaw (+1.5 PLN extra km)', fixedPrice: 825, fixedKm: 300, hours: 8, featured: true },
+      { key: 'long', tier: 5, label: 'Long Day', price: 1200, unit: 'PLN', desc: '8 hours, 500 km long distance (+1.5 PLN extra km)', fixedPrice: 1200, fixedKm: 500, hours: 8 }
     ],
     pricingVatNotice: 'All prices are NET. If you require an official receipt or VAT invoice (Faktura), +10% is added to the price.',
     bookingKicker: 'Online Reservation',
@@ -212,11 +212,11 @@ const translations = {
     profileBtnText: 'Profil',
     driverStatusText: 'Kierowca dostępny w Warszawie',
     heroTitle: 'Prywatne taxi w Warszawie',
-    heroSubtitle: 'Toyota Corolla Touring Sports Hybrid w kolorze Biała Perła. Bezpośredni kontakt z kierowcą, stawki netto od 2 PLN za km oraz ciche transfery na Chopin i Modlin.',
+    heroSubtitle: 'Toyota Corolla Touring Sports Hybrid w kolorze Biała Perła. Bezpośredni kontakt z kierowcą, stawki netto od 3 PLN za km oraz ciche transfery na Chopin i Modlin.',
     heroCtaBook: 'Zarezerwuj kurs',
     heroCtaTg: 'Telegram',
     heroQuickLabel: 'Szybki transfer',
-    heroM1Val: 'Od 2 PLN',
+    heroM1Val: 'Od 3 PLN',
     heroM1Lbl: 'Za km netto',
     heroM2Val: 'Hybryda Kombi',
     heroM2Lbl: 'Duży bagażnik',
@@ -234,11 +234,11 @@ const translations = {
     badgePopular: 'Najlepszy wybór',
     badgeLong: 'Długa trasa',
     priceSlides: [
-      { key: 'km', tier: 1, label: 'Za KM', price: 2, unit: 'PLN/km', desc: 'Standardowa stawka za kilometr (+10 PLN opłata startowa)', fixedPrice: null, fixedKm: null, hours: null },
-      { key: '1h', tier: 2, label: '1 godzina', price: 50, unit: 'PLN', desc: 'Do 1 godziny lub ~20 km po Warszawie', fixedPrice: 50, fixedKm: 20, hours: 1 },
-      { key: '4h', tier: 3, label: '4 godziny', price: 400, unit: 'PLN', desc: 'Do 4 godzin lub ~250 km (+1 PLN za dodatkowy km)', fixedPrice: 400, fixedKm: 250, hours: 4 },
-      { key: '8h', tier: 4, label: 'Cały dzień', price: 550, unit: 'PLN', desc: '8 godzin, 300 km w Warszawie (+1 PLN za dodatkowy km)', fixedPrice: 550, fixedKm: 300, hours: 8, featured: true },
-      { key: 'long', tier: 5, label: 'Długa trasa', price: 800, unit: 'PLN', desc: '8 godzin, 500 km trasa (+1 PLN za dodatkowy km)', fixedPrice: 800, fixedKm: 500, hours: 8 }
+      { key: 'km', tier: 1, label: 'Za KM', price: 3, unit: 'PLN/km', desc: 'Standardowa stawka za kilometr (+10 PLN opłata startowa)', fixedPrice: null, fixedKm: null, hours: null },
+      { key: '1h', tier: 2, label: '1 godzina', price: 75, unit: 'PLN', desc: 'Do 1 godziny lub ~20 km po Warszawie', fixedPrice: 75, fixedKm: 20, hours: 1 },
+      { key: '4h', tier: 3, label: '4 godziny', price: 600, unit: 'PLN', desc: 'Do 4 godzin lub ~250 km (+1.5 PLN za dodatkowy km)', fixedPrice: 600, fixedKm: 250, hours: 4 },
+      { key: '8h', tier: 4, label: 'Cały dzień', price: 825, unit: 'PLN', desc: '8 godzin, 300 km w Warszawie (+1.5 PLN za dodatkowy km)', fixedPrice: 825, fixedKm: 300, hours: 8, featured: true },
+      { key: 'long', tier: 5, label: 'Długa trasa', price: 1200, unit: 'PLN', desc: '8 godzin, 500 km trasa (+1.5 PLN za dodatkowy km)', fixedPrice: 1200, fixedKm: 500, hours: 8 }
     ],
     pricingVatNotice: 'Wszystkie ceny są cenami NETTO. W przypadku wystawienia paragonu lub faktury VAT doliczane jest +10%.',
     bookingKicker: 'Rezerwacja online',
@@ -383,11 +383,11 @@ const translations = {
     profileBtnText: 'Профиль',
     driverStatusText: 'Водитель онлайн в Варшаве',
     heroTitle: 'Частное такси по Варшаве',
-    heroSubtitle: 'Toyota Corolla Touring Sports Hybrid в цвете Белая жемчужина. Прямой заказ у водителя, тариф нетто от 2 PLN за км, тихие поездки в Шопен и Модлин.',
+    heroSubtitle: 'Toyota Corolla Touring Sports Hybrid в цвете Белая жемчужина. Прямой заказ у водителя, тариф нетто от 3 PLN за км, тихие поездки в Шопен и Модлин.',
     heroCtaBook: 'Забронировать',
     heroCtaTg: 'Telegram',
     heroQuickLabel: 'Быстрый трансфер',
-    heroM1Val: 'От 2 PLN',
+    heroM1Val: 'От 3 PLN',
     heroM1Lbl: 'За км нетто',
     heroM2Val: 'Гибрид универсал',
     heroM2Lbl: 'Большой багажник',
@@ -405,11 +405,11 @@ const translations = {
     badgePopular: 'Лучший выбор',
     badgeLong: 'Дальняя',
     priceSlides: [
-      { key: 'km', tier: 1, label: 'За КМ', price: 2, unit: 'PLN/км', desc: 'Стандартный тариф за километр (+10 PLN посадка)', fixedPrice: null, fixedKm: null, hours: null },
-      { key: '1h', tier: 2, label: '1 час', price: 50, unit: 'PLN', desc: 'До 1 часа или ~20 км по Варшаве', fixedPrice: 50, fixedKm: 20, hours: 1 },
-      { key: '4h', tier: 3, label: '4 часа', price: 400, unit: 'PLN', desc: 'До 4 часов или ~250 км (+1 PLN за доп. км)', fixedPrice: 400, fixedKm: 250, hours: 4 },
-      { key: '8h', tier: 4, label: 'Целый день', price: 550, unit: 'PLN', desc: '8 часов, 300 км по Варшаве (+1 PLN за доп. км)', fixedPrice: 550, fixedKm: 300, hours: 8, featured: true },
-      { key: 'long', tier: 5, label: 'Дальний выезд', price: 800, unit: 'PLN', desc: '8 часов, 500 км дальняя дистанция (+1 PLN за доп. км)', fixedPrice: 800, fixedKm: 500, hours: 8 }
+      { key: 'km', tier: 1, label: 'За КМ', price: 3, unit: 'PLN/км', desc: 'Стандартный тариф за километр (+10 PLN посадка)', fixedPrice: null, fixedKm: null, hours: null },
+      { key: '1h', tier: 2, label: '1 час', price: 75, unit: 'PLN', desc: 'До 1 часа или ~20 км по Варшаве', fixedPrice: 75, fixedKm: 20, hours: 1 },
+      { key: '4h', tier: 3, label: '4 часа', price: 600, unit: 'PLN', desc: 'До 4 часов или ~250 км (+1.5 PLN за доп. км)', fixedPrice: 600, fixedKm: 250, hours: 4 },
+      { key: '8h', tier: 4, label: 'Целый день', price: 825, unit: 'PLN', desc: '8 часов, 300 км по Варшаве (+1.5 PLN за доп. км)', fixedPrice: 825, fixedKm: 300, hours: 8, featured: true },
+      { key: 'long', tier: 5, label: 'Дальний выезд', price: 1200, unit: 'PLN', desc: '8 часов, 500 км дальняя дистанция (+1.5 PLN за доп. км)', fixedPrice: 1200, fixedKm: 500, hours: 8 }
     ],
     pricingVatNotice: 'Все цены указаны НЕТТО. При оформлении чека или счёта-фактуры VAT к стоимости добавляется +10%.',
     bookingKicker: 'Онлайн-запись',
