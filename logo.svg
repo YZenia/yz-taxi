@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="YZ TAXI">
+  <defs>
+    <linearGradient id="chromePlate" x1="4" y1="4" x2="60" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2A303B"/>
+      <stop offset="48%" stop-color="#141820"/>
+      <stop offset="100%" stop-color="#0B0D12"/>
+    </linearGradient>
+    <linearGradient id="chromeMark" x1="16" y1="14" x2="48" y2="50" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="45%" stop-color="#D7DEE8"/>
+      <stop offset="100%" stop-color="#8F9BAC"/>
+    </linearGradient>
+    <linearGradient id="chromeRim" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.72"/>
+      <stop offset="50%" stop-color="#9BA6B6" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.5"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#chromePlate)" stroke="url(#chromeRim)" stroke-width="1.5"/>
+  <path d="M18.5 18.5L32 34.5L45.5 18.5" stroke="url(#chromeMark)" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M32 34.5V46.5" stroke="url(#chromeMark)" stroke-width="4.4" stroke-linecap="round"/>
+</svg>

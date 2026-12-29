@@ -52,8 +52,10 @@
     {
       "parameters": {
         "operation": "executeQuery",
-        "query": "INSERT INTO bookings (id, user_id, customer_name, customer_phone, booking_date, booking_time, pickup_address, destination_address, estimated_distance, price, status) VALUES ('{{ $json.body.bookingId || $uuid }}', {{ $json.body.userId ? \"'\" + $json.body.userId + \"'\" : 'NULL' }}, '{{ $json.body.name }}', '{{ $json.body.phone }}', '{{ $json.body.date }}', '{{ $json.body.time }}', '{{ $json.body.pickup_address }}', '{{ $json.body.destination_address }}', {{ $json.body.estimated_distance }}, {{ $json.body.price }}, 'pending') RETURNING *;",
-        "options": {}
+        "query": "INSERT INTO bookings (id, user_id, customer_name, customer_phone, booking_date, booking_time, pickup_address, destination_address, estimated_distance, price, status) VALUES ($1, NULLIF($2, ''), $3, $4, $5::date, $6, $7, $8, $9::real, $10::real, 'pending') RETURNING *;",
+        "options": {
+          "queryReplacement": "={{ [ $json.body.bookingId || $uuid, $json.body.userId || '', $json.body.name || '', $json.body.phone || '', $json.body.date || '', $json.body.time || '', $json.body.pickup_address || '', $json.body.destination_address || '', Number($json.body.estimated_distance || 0), Number($json.body.price || 0) ] }}"
+        }
       },
       "id": "d8a2ba63-47f7-4f96-8578-883c9182d1e4",
       "name": "SQL: Save Pending Booking",
@@ -145,8 +147,10 @@
     {
       "parameters": {
         "operation": "executeQuery",
-        "query": "SELECT status FROM bookings WHERE id = '{{ $('Webhook: Create Booking').item.json.body.bookingId }}';",
-        "options": {}
+        "query": "SELECT status FROM bookings WHERE id = $1;",
+        "options": {
+          "queryReplacement": "={{ [ $('Webhook: Create Booking').item.json.body.bookingId || '' ] }}"
+        }
       },
       "id": "b2022ab8-cfa6-4cd4-9e04-4ee07abc32ae",
       "name": "SQL: Check Status (Timeout)",
@@ -199,8 +203,10 @@
     {
       "parameters": {
         "operation": "executeQuery",
-        "query": "UPDATE bookings SET status = 'rejected' WHERE id = '{{ $('Webhook: Create Booking').item.json.body.bookingId }}';",
-        "options": {}
+        "query": "UPDATE bookings SET status = 'rejected' WHERE id = $1;",
+        "options": {
+          "queryReplacement": "={{ [ $('Webhook: Create Booking').item.json.body.bookingId || '' ] }}"
+        }
       },
       "id": "9cdb57fa-ff28-4711-8585-92336a0e58fb",
       "name": "SQL: Auto-Reject",
@@ -313,8 +319,10 @@
     {
       "parameters": {
         "operation": "executeQuery",
-        "query": "UPDATE bookings SET status = 'confirmed' WHERE id = '{{ $json.bookingId }}';",
-        "options": {}
+        "query": "UPDATE bookings SET status = 'confirmed' WHERE id = $1;",
+        "options": {
+          "queryReplacement": "={{ [ $json.bookingId || '' ] }}"
+        }
       },
       "id": "120c2910-3452-47dc-adeb-3721db2801ea",
       "name": "SQL: Confirm Status",
@@ -367,8 +375,10 @@
     {
       "parameters": {
         "operation": "executeQuery",
-        "query": "UPDATE bookings SET status = 'rejected' WHERE id = '{{ $('Parse Callback Payload').item.json.bookingId }}';",
-        "options": {}
+        "query": "UPDATE bookings SET status = 'rejected' WHERE id = $1;",
+        "options": {
+          "queryReplacement": "={{ [ $('Parse Callback Payload').item.json.bookingId || '' ] }}"
+        }
       },
       "id": "04a4888c-8560-469a-88f3-5bfbcd59d8b0",
       "name": "SQL: Decline Status",
@@ -388,8 +398,10 @@
     {
       "parameters": {
         "operation": "executeQuery",
-        "query": "UPDATE bookings SET status = 'counter_offer', proposed_price = price + {{ $('Parse Callback Payload').item.json.surcharge }} WHERE id = '{{ $('Parse Callback Payload').item.json.bookingId }}' RETURNING proposed_price;",
-        "options": {}
+        "query": "UPDATE bookings SET status = 'counter_offer', proposed_price = price + $1::real WHERE id = $2 RETURNING proposed_price;",
+        "options": {
+          "queryReplacement": "={{ [ Number($('Parse Callback Payload').item.json.surcharge || 0), $('Parse Callback Payload').item.json.bookingId || '' ] }}"
+        }
       },
       "id": "f75c3a68-cbae-4674-ac19-fde0d241fc44",
       "name": "SQL: Add Price Surcharge",
@@ -491,8 +503,10 @@
     {
       "parameters": {
         "operation": "executeQuery",
-        "query": "SELECT status, proposed_price FROM bookings WHERE id = '{{ $json.query.id }}';",
-        "options": {}
+        "query": "SELECT status, proposed_price FROM bookings WHERE id = $1;",
+        "options": {
+          "queryReplacement": "={{ [ String($json.query.id || '') ] }}"
+        }
       },
       "id": "f5757a73-a36b-4caa-8a95-de67b759777b",
       "name": "SQL: Fetch Current Status",
@@ -529,8 +543,10 @@
     {
       "parameters": {
         "operation": "executeQuery",
-        "query": "UPDATE bookings SET status = '{{ $json.body.action === \"accept\" ? \"confirmed\" : \"rejected\" }}' WHERE id = '{{ $json.body.id }}' RETURNING customer_name, customer_phone, booking_time, price, status;",
-        "options": {}
+        "query": "UPDATE bookings SET status = $1 WHERE id = $2 RETURNING customer_name, customer_phone, booking_time, price, status;",
+        "options": {
+          "queryReplacement": "={{ [ $json.body.action === 'accept' ? 'confirmed' : 'rejected', String($json.body.id || '') ] }}"
+        }
       },
       "id": "5dd8bbf2-e483-47cf-82fe-71a1fb610143",
       "name": "SQL: Save Client Action",
@@ -589,8 +605,10 @@
     {
       "parameters": {
         "operation": "executeQuery",
-        "query": "WITH existing_user AS (\n  SELECT id, full_name, password_hash, phone FROM booking_users WHERE full_name = '{{ $json.body.fullName }}'\n),\nnew_user AS (\n  INSERT INTO booking_users (id, full_name, password_hash, phone)\n  SELECT '{{ $uuid }}', '{{ $json.body.fullName }}', '{{ $json.body.password }}', {{ $json.body.phone ? \"'\" + $json.body.phone + \"'\" : 'NULL' }}\n  WHERE NOT EXISTS (SELECT 1 FROM existing_user)\n  RETURNING id, full_name, password_hash, phone\n)\nSELECT id, full_name, password_hash, phone, 'registered' as action FROM new_user\nUNION ALL\nSELECT id, full_name, password_hash, phone, 'login' as action FROM existing_user;",
-        "options": {}
+        "query": "WITH existing_user AS (\n  SELECT id, full_name, password_hash, phone FROM booking_users WHERE full_name = $1\n),\nnew_user AS (\n  INSERT INTO booking_users (id, full_name, password_hash, phone)\n  SELECT $2, $1, $3, NULLIF($4, '')\n  WHERE NOT EXISTS (SELECT 1 FROM existing_user)\n  RETURNING id, full_name, password_hash, phone\n)\nSELECT id, full_name, password_hash, phone, 'registered' as action FROM new_user\nUNION ALL\nSELECT id, full_name, password_hash, phone, 'login' as action FROM existing_user;",
+        "options": {
+          "queryReplacement": "={{ [ String($json.body.fullName || ''), $uuid, String($json.body.password || ''), String($json.body.phone || '') ] }}"
+        }
       },
       "id": "7a8b064f-f784-44c0-addc-0bb37b02d616",
       "name": "SQL: Auth Router",
@@ -639,8 +657,10 @@
     {
       "parameters": {
         "operation": "executeQuery",
-        "query": "SELECT id, booking_date, booking_time, pickup_address, destination_address, estimated_distance, price, status, proposed_price FROM bookings WHERE user_id = '{{ $json.query.userId }}' ORDER BY booking_date DESC, booking_time DESC;",
-        "options": {}
+        "query": "SELECT id, booking_date, booking_time, pickup_address, destination_address, estimated_distance, price, status, proposed_price FROM bookings WHERE user_id = $1 ORDER BY booking_date DESC, booking_time DESC;",
+        "options": {
+          "queryReplacement": "={{ [ String($json.query.userId || '') ] }}"
+        }
       },
       "alwaysOutputData": true,
       "id": "87c8e56b-98d1-4b7f-89ba-e47e304310f3",
@@ -709,9 +729,9 @@
     {
       "parameters": {
         "operation": "executeQuery",
-        "query": "SELECT booking_time FROM bookings WHERE booking_date = '{{ $json.query.date }}' AND status IN ('pending', 'confirmed', 'counter_offer');",
+        "query": "SELECT booking_time FROM bookings WHERE booking_date = CASE WHEN $1 ~ '^\\d{4}-\\d{2}-\\d{2}$' THEN $1::date ELSE NULL END AND status IN ('pending', 'confirmed', 'counter_offer');",
         "options": {
-          "alwaysOutputData": true
+          "queryReplacement": "={{ [ String($json.query.date || '') ] }}"
         }
       },
       "id": "f5757a73-a36b-4caa-8a95-de67b759777c",
@@ -727,7 +747,8 @@
           "id": "m0BW1GDkna5keKE9",
           "name": "Postgres account"
         }
-      }
+      },
+      "alwaysOutputData": true
     },
     {
       "parameters": {
@@ -807,8 +828,10 @@
     {
       "parameters": {
         "operation": "executeQuery",
-        "query": "INSERT INTO driver_location (url, lat, lon, updated_at) VALUES ('{{ $json.mapsUrl || $json.text }}', {{ $json.lat || 'NULL' }}, {{ $json.lon || 'NULL' }}, NOW()) RETURNING *;",
-        "options": {}
+        "query": "INSERT INTO driver_location (url, lat, lon, updated_at) VALUES ($1, NULLIF($2, '')::double precision, NULLIF($3, '')::double precision, NOW()) RETURNING *;",
+        "options": {
+          "queryReplacement": "={{ [ String($json.mapsUrl || $json.text || ''), $json.lat !== undefined && $json.lat !== null ? String($json.lat) : '', $json.lon !== undefined && $json.lon !== null ? String($json.lon) : '' ] }}"
+        }
       },
       "id": "83883883-8388-4838-8838-838838838838",
       "name": "SQL: Save Driver Location",
@@ -928,9 +951,7 @@
       "parameters": {
         "operation": "executeQuery",
         "query": "SELECT url, lat, lon, updated_at FROM driver_location ORDER BY updated_at DESC LIMIT 1;",
-        "options": {
-          "alwaysOutputData": true
-        }
+        "options": {}
       },
       "id": "89889899-8989-4899-8989-898989898989",
       "name": "SQL: Fetch Location",
@@ -945,7 +966,8 @@
           "id": "m0BW1GDkna5keKE9",
           "name": "Postgres account"
         }
-      }
+      },
+      "alwaysOutputData": true
     },
     {
       "parameters": {
@@ -1279,7 +1301,15 @@
       ]
     },
     "SQL: Save Driver Location": {
-      "main": []
+      "main": [
+        [
+          {
+            "node": "Telegram: Location Saved Success",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
     },
     "Schedule: Location Reminder": {
       "main": [

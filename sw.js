@@ -1,10 +1,12 @@
-// Service Worker for YZ Taxi Warsaw PWA (v3.6)
-const CACHE_NAME = 'yz-taxi-v3.6';
+// Service Worker for YZ TAXI Warsaw PWA (v5.2)
+const CACHE_NAME = 'yz-taxi-v5.2';
 const STATIC_ASSETS = [
-  './logo.webp',
-  './card.png',
-  './pay.png',
-  './blik.jpg',
+  './styles.css?v=5.2',
+  './app.js?v=5.2',
+  './logo.svg',
+  './hero-car-light.webp',
+  './hero-car-dark.webp',
+  './airport-banner.webp',
   './favicon.ico',
   './favicon-16x16.png',
   './favicon-32x32.png',
@@ -31,9 +33,9 @@ self.addEventListener('activate', (event) => {
       return Promise.all(
         keys.map((key) => {
           if (key !== CACHE_NAME) {
-            console.log('PWA: Deleting old cache:', key);
             return caches.delete(key);
           }
+          return null;
         })
       );
     })
@@ -44,13 +46,11 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   const url = event.request.url;
 
-  // 1. API webhooks: always network-only
-  if (url.includes('/webhook/')) {
+  if (event.request.method !== 'GET' || url.includes('/webhook/')) {
     event.respondWith(fetch(event.request));
     return;
   }
 
-  // 2. Navigation / HTML pages: Network-First with Cache fallback (ensures newest website updates are always loaded immediately!)
   if (event.request.mode === 'navigate' || event.request.headers.get('accept')?.includes('text/html')) {
     event.respondWith(
       fetch(event.request)
@@ -66,16 +66,21 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // 3. Static assets (images, icons): Stale-While-Revalidate
+  if (!url.startsWith(self.location.origin)) {
+    return;
+  }
+
   event.respondWith(
     caches.match(event.request).then((cachedResponse) => {
-      const fetchPromise = fetch(event.request).then((networkResponse) => {
-        if (networkResponse && networkResponse.status === 200) {
-          const copy = networkResponse.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
-        }
-        return networkResponse;
-      }).catch(() => null);
+      const fetchPromise = fetch(event.request)
+        .then((networkResponse) => {
+          if (networkResponse && networkResponse.status === 200) {
+            const copy = networkResponse.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+          }
+          return networkResponse;
+        })
+        .catch(() => null);
 
       return cachedResponse || fetchPromise;
     })
